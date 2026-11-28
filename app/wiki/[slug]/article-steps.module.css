@@ -1,0 +1,11 @@
+@media (min-width: 760px) {
+  .symptomCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Long model numbers and technical terms can wrap inside either card column. */
+.symptomCards > li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
