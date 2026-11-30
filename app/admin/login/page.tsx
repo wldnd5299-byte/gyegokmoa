@@ -2,6 +2,7 @@
 type LoginPageProps = {
   searchParams: Promise<{
     error?: string;
+    next?: string;
   }>;
 };
 
@@ -23,7 +24,7 @@ export default async function LoginPage({
       <h1 style={{ marginBottom: "12px" }}>관리자 로그인</h1>
 
       <p style={{ marginBottom: "28px", color: "#667670" }}>
-        계곡 정보를 등록하려면 관리자 계정으로 로그인해 주세요.
+        {params.next === 'wiki' ? '위키 글을 관리하려면 관리자 계정으로 로그인해 주세요.' : '계곡 정보를 등록하려면 관리자 계정으로 로그인해 주세요.'}
       </p>
 
       {errorMessage && (
@@ -42,6 +43,7 @@ export default async function LoginPage({
       )}
 
       <form action="/api/admin/login" method="post">
+        {params.next === "wiki" && <input type="hidden" name="next" value="wiki" />}
         <label
           style={{
             display: "block",

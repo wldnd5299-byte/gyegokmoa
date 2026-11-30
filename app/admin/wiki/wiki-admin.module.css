@@ -1,0 +1,74 @@
+.shell{max-width:1180px;margin:34px auto 90px;padding:0 24px;color:#282522;font-size:15px;line-height:1.6}.shell a{color:inherit;text-decoration:none}.breadcrumb{font-size:13px;color:#766d64;margin-bottom:18px}.breadcrumb a:hover,.actions a:hover{text-decoration:underline}.header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}.header h1{font-size:28px;letter-spacing:-.6px;margin:0 0 6px}.header p{color:#77716b;margin:0}.primary{display:inline-flex;align-items:center;justify-content:center;background:#815331;color:white!important;border:0;border-radius:9px;padding:11px 20px;font-weight:700;cursor:pointer;white-space:nowrap}.filters{display:flex;gap:10px;align-items:center;background:#faf8f5;border:1px solid #e9e4dc;padding:16px;border-radius:12px;margin-bottom:20px}.filters input,.filters select{font:inherit;border:1px solid #dcd6cd;background:#fff;border-radius:8px;padding:10px 12px}.filters input{flex:1;min-width:130px}.filters button{font:inherit;background:#f1ebe4;border:1px solid #dcd6cd;border-radius:8px;padding:10px 18px;cursor:pointer}.filters a{font-size:13px;color:#74695e}.listHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.listHead span,.footnote{font-size:13px;color:#81786f}.tableWrap{border:1px solid #e9e4dc;border-radius:12px;overflow-x:auto}.table{width:100%;border-collapse:collapse;text-align:left}.table th{background:#faf8f5;font-size:13px;color:#756e65;padding:14px}.table td{padding:15px 14px;border-top:1px solid #f0ece6;vertical-align:middle}.table td:first-child{min-width:220px}.articleTitle{font-weight:700}.table td small{display:block;color:#999189;font-size:12px;margin-top:3px}.published,.draft{font-size:12px;padding:4px 9px;border-radius:99px;white-space:nowrap}.published{background:#e9f5ed;color:#216f46}.draft{background:#f0eeea;color:#716b65}.actions{display:flex;gap:12px;align-items:center;white-space:nowrap;font-size:13px}.actions form{margin:0}.delete{border:0;background:transparent;color:#b4443a;font:inherit;cursor:pointer;padding:0}.delete:disabled{opacity:.5}.empty{padding:45px;text-align:center;background:#faf8f5;border-radius:12px}.pagination{display:flex;justify-content:center;gap:20px;margin-top:22px}.pagination a{font-weight:700}.notice{background:#eef7f0;color:#216f46;padding:12px 16px;border-radius:8px}.error{color:#b42318}.footnote{margin-top:22px}.editor{max-width:820px}.section{border:1px solid #e9e4dc;border-radius:14px;padding:25px 28px;margin-bottom:18px;background:#fff}.section h2{font-size:18px;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid #eee9e3}.fields{display:grid;gap:19px}.field{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}.field input,.field textarea{width:100%;box-sizing:border-box;font-size:15px;line-height:1.6;font-family:inherit;font-weight:400;border:1px solid #dcd6cd;border-radius:8px;padding:11px 12px;color:#282522;background:#fff;resize:vertical}.field input:focus,.field textarea:focus,.filters input:focus{outline:2px solid #bd9575;outline-offset:1px}.field small{font-weight:400;color:#81786f;font-size:12px}.saveBar{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid #e9e4dc;box-shadow:0 -5px 20px #00000009;padding:14px 18px;border-radius:12px}.publish{display:flex;align-items:center;gap:8px;font-weight:700}.publish input{width:17px;height:17px}.saveActions{display:flex;gap:20px;align-items:center}@media(max-width:760px){.shell{padding:0 14px}.header{align-items:flex-start}.header h1{font-size:23px}.filters{flex-wrap:wrap}.filters input{flex-basis:100%}.table th:nth-child(2),.table td:nth-child(2),.table th:nth-child(4),.table td:nth-child(4){display:none}.table th,.table td{padding:11px 8px}.section{padding:18px}.actions{gap:7px}}
+
+/* Preview is read-only and does not save or publish a draft. */
+.previewButton{font:inherit;font-weight:700;border:1px solid #bda38d;border-radius:8px;background:#fff;color:#79502e;padding:10px 13px;cursor:pointer}.previewOverlay{position:fixed;inset:0;background:#171512b8;z-index:1000;display:flex;justify-content:center;align-items:center;padding:18px}.previewDialog{width:min(850px,100%);max-height:94vh;overflow:auto;background:#fff;border-radius:15px;box-shadow:0 18px 70px #0004}.previewTop,.previewBottom{position:sticky;background:#fff;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid #e8e3dd}.previewTop{top:0}.previewTop strong{font-size:18px}.previewTop p{font-size:12px;color:#777;margin:2px 0 0}.previewTop button{border:1px solid #ddd;background:#fff;border-radius:8px;padding:9px;cursor:pointer}.previewBottom{bottom:0;border-top:1px solid #e8e3dd;border-bottom:0}.previewBottom span{font-size:12px;color:#777}.previewArticle{padding:34px clamp(18px,5vw,60px);color:#272522;line-height:1.85;overflow-wrap:anywhere}.previewCategory{font-size:13px;color:#7b614b;font-weight:700}.previewArticle h1{font-size:30px;line-height:1.35;margin:6px 0 16px}.previewSummary{font-size:17px;color:#5e5a55}.previewArticle section{margin:32px 0}.previewArticle h2{font-size:21px;margin:0 0 14px}.previewLead{background:#eef6ef;border-left:4px solid #438c59;border-radius:8px;padding:18px 20px;margin:25px 0}.previewLead p,.previewCaution p{margin:6px 0 0;white-space:pre-wrap}.previewImage{width:100%;max-height:350px;object-fit:cover;border-radius:10px;margin-top:16px}.previewSupplies{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.previewSupplies li{background:#f4f1eb;border-radius:20px;padding:5px 13px}.previewSteps{padding-left:25px}.previewSteps li{padding:10px 0 13px;border-bottom:1px solid #eee}.previewSteps li::marker{color:#3b8154;font-weight:800}.previewSteps p{margin:4px 0 0;white-space:pre-wrap}.previewBody{white-space:pre-wrap}.previewCaution{background:#fff5e9;border-left:4px solid #d58a38;padding:16px 20px;border-radius:8px}.previewFaq{border-bottom:1px solid #eee;padding:12px 0}.previewFaq p{white-space:pre-wrap;margin:5px 0}.previewArticle ul{padding-left:22px}@media(max-width:760px){.saveBar{flex-wrap:wrap}.saveActions{flex-wrap:wrap;gap:10px}.previewBottom{flex-wrap:wrap}.previewArticle h1{font-size:25px}}
+
+.copyButton{border:0;background:transparent;color:#79502e;font:inherit;cursor:pointer;padding:0}.copyButton:disabled{opacity:.5}.draftRecovery{max-width:820px;margin:12px 0;padding:12px 16px;background:#f3f7f3;border:1px solid #dbe8dc;border-radius:9px;font-size:13px;color:#356443;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}.draftRestore{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.draftRestore button{border:1px solid #9db5a0;background:white;color:#285e34;padding:5px 10px;border-radius:7px;cursor:pointer}
+
+
+/* 7차: 긴 글 편집 시 섹션 이동 및 작성 상태 안내 */
+.sectionNav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.sectionNav a{padding:8px 12px;background:#f6f2ed;border:1px solid #e9e1d8;border-radius:8px;font-size:13px;font-weight:700}.sectionNav a:hover{background:#ebe3d9}.section{scroll-margin-top:24px}.editorAssist{max-width:820px;margin:18px 0;border:1px solid #e6e0d7;background:#faf9f6;padding:14px 18px;border-radius:12px;font-size:13px}.editorAssist p{margin:10px 0 0;color:#726a60}.editorStats{display:flex;flex-wrap:wrap;gap:8px 18px}.editorStats span{white-space:nowrap}.editorIssues{background:#fff1ed;color:#9d3428;border:1px solid #f1c7bc;border-radius:8px;padding:12px;margin-top:12px}.editorIssues ul{margin:6px 0 0;padding-left:20px}
+
+/* 8차: 발행 전 검색 결과 미리보기와 콘텐츠 점검 */
+.publishingGuide{max-width:820px;margin:18px 0;padding:22px;border:1px solid #e6e0d7;border-radius:14px;background:#fff}
+.publishingGuide h2{font-size:19px;margin:0 0 6px}.publishingIntro{font-size:13px;color:#766d64;margin:0 0 17px}
+.searchSnippet{padding:18px 20px;border:1px solid #e8e8e8;border-radius:10px;background:#fbfbfb;overflow-wrap:anywhere}
+.snippetPath{display:block;font-size:12px;color:#68746a;margin-bottom:5px}.searchSnippet strong{display:block;font-size:19px;line-height:1.4;color:#2057a6}.searchSnippet p{font-size:14px;color:#4c4c4c;line-height:1.65;margin:7px 0 0}
+.publishingChecks{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.publishingChecks span{font-size:12px;border-radius:20px;padding:6px 10px}.checkOk{background:#edf7ef;color:#286e41}.checkPending{background:#f5f2ed;color:#796f65}
+.publishingFootnote{font-size:12px;color:#71695e;line-height:1.7;margin:14px 0 0}
+
+/* 9차: 관리자 분류 검색 및 좁은 화면 사용성 개선 */
+.categoryHint{font-size:12px;color:#786f65;margin:6px 0 0;line-height:1.6}
+@media(max-width:760px){
+ .shell{margin:18px auto 65px;padding:0 12px}
+ .header{flex-wrap:wrap;gap:12px;margin-bottom:18px}
+ .header .primary{width:100%;box-sizing:border-box}
+ .filters{padding:12px;gap:8px}
+ .filters input{flex-basis:100%;width:100%;box-sizing:border-box}
+ .filters select{flex:1;min-width:0;max-width:calc(50% - 4px);font-size:13px}
+ .filters button{flex:1}
+ .listHead{flex-wrap:wrap;gap:4px}
+ .table{min-width:450px}
+ .table td:first-child{min-width:155px}
+ .table td,.table th{padding:12px 10px}
+ .actions{gap:8px;flex-wrap:wrap;white-space:normal}
+ .section{padding:17px 14px}
+ .sectionNav{gap:6px}
+ .sectionNav a{font-size:12px;padding:7px 9px}
+ .saveBar{padding:12px;bottom:0}
+ .saveActions{width:100%;justify-content:space-between;gap:8px}
+ .saveActions .primary{padding:10px 14px}
+ .publishingGuide{padding:15px}
+}
+
+.bulkActions {
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 8px;
+ margin-bottom: 12px;
+}
+.bulkActions span { margin-right: 4px; font-size: 13px; color: #756e65; }
+.bulkActions button { font: inherit; font-size: 13px; font-weight: 700; padding: 8px 12px; }
+.bulkActions button:disabled { opacity: .5; cursor: default; }
+.bulkSecondary, .bulkTrash {
+ border: 1px solid #dcd6cd;
+ border-radius: 9px;
+ background: #f1ebe4;
+ color: #47392e;
+ cursor: pointer;
+}
+.bulkTrash {
+ border-color: #e4c5bf;
+ background: #fff3f0;
+ color: #942f24;
+}
+.articleCell { display: flex; align-items: center; gap: 10px; }
+.articleCell input {
+ width: 17px;
+ height: 17px;
+ margin: 0;
+ flex: 0 0 auto;
+ accent-color: #815331;
+}
+.articleCell > div { min-width: 0; overflow-wrap: anywhere; }
