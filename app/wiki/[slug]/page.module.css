@@ -48,6 +48,9 @@
 }
 .articleIntro a:hover { background: #10554f; }
 .articleIntro a:focus-visible { outline: 2px solid #176b64; outline-offset: 3px; }
+.bankLink { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.bankLink > span { color: #52636a; font-size: 13px; overflow-wrap: anywhere; }
+.bodyLink { color: #176b64; text-decoration: underline; text-underline-offset: 0.18em; overflow-wrap: anywhere; }
 
 .revisedArticle .body p { font-size: 16px; line-height: 1.8; }
 .revisedArticle .steps p { font-size: 15px; line-height: 1.75; }
@@ -60,5 +63,7 @@
 .comparisonTable tr:last-child td, .comparisonTable tbody tr:last-child th { border-bottom: 0; }
 @media (max-width: 600px) {
   .comparisonTable { min-width: 420px; }
+  .comparisonTable:not(:has(thead th:nth-child(3))) { min-width: 0; }
+  .comparisonTable:not(:has(thead th:nth-child(3))) tbody th { white-space: normal; }
   .comparisonTable th, .comparisonTable td { padding: 8px 10px; }
 }

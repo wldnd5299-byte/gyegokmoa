@@ -142,7 +142,11 @@ function ArticleBody({ paragraphs }: { paragraphs: string[] }) {
         <li key={item}>{displayText(line.replace(listItem, ''))}</li>
       )}</ul>;
     }
-    return <p key={index}>{displayText(paragraph)}</p>;
+    const value = displayText(paragraph);
+    if (/^https:\/\/[^\s]+$/i.test(value) && isPublicSource({label: '', url: value})) {
+      return <p key={index}><a className={styles.bodyLink} href={value} target="_blank" rel="noopener noreferrer">{value}</a></p>;
+    }
+    return <p key={index}>{value}</p>;
   });
 }
 
@@ -152,6 +156,47 @@ type WikiSource = {
   primary: boolean;
   showIntro: boolean;
 };
+
+const BANK_CERTIFICATE_HOSTS: Readonly<Record<string, string>> = {
+  kb: 'omoney.kbstar.com',
+  shinhan: 'bank.shinhan.com',
+  woori: 'spib.wooribank.com',
+  hana: 'www.kebhana.com',
+  nonghyup: 'banking.nonghyup.com',
+  ibk: 'mybank.ibk.co.kr',
+  sc: 'www.standardchartered.co.kr',
+  suhyup: 'admin.suhyup-bank.com',
+  im: 'banking.imbank.co.kr',
+  busan: 'ibank.busanbank.co.kr',
+  kn: 'ibank.knbank.co.kr',
+  kj: 'www.kjbank.com',
+  jb: 'www.jbbank.co.kr',
+  kdb: 'banking.kdb.co.kr',
+  citi: 'www.citibank.co.kr',
+};
+
+function getBankCertificateLink(slug: string, paragraphs: string[], sources: WikiSource[]) {
+  const bank = slug.match(/^([a-z]+)-bank-joint-certificate-guide$/)?.[1];
+  const hostname = bank && BANK_CERTIFICATE_HOSTS[bank];
+  if (typeof hostname !== 'string') return null;
+
+  const headingIndex = paragraphs.findIndex(paragraph => /^#{1,3}\s+공식 인증센터 주소$/.test(displayText(paragraph)));
+  const address = headingIndex >= 0 ? paragraphs[headingIndex + 1] : undefined;
+  if (!address || !/^https:\/\/[^\s\\]+$/i.test(address) || !sources.some(source => source.url === address)) return null;
+
+  let url: URL;
+  try {
+    url = new URL(address);
+  } catch {
+    return null;
+  }
+  if (url.origin !== `https://${hostname}` || url.username || url.password) return null;
+
+  const label = url.pathname === '/' || url.pathname === '/index.jsp'
+    ? '은행 공식 홈페이지 바로가기'
+    : '공식 인증센터 바로가기';
+  return {href: url.href, hostname, label, headingIndex};
+}
 
 const BLOCKED_SOURCE_DOMAINS = [
   'youtube.com',
@@ -292,7 +337,7 @@ function isPublicSource(source: Pick<WikiSource, 'url' | 'label'>): boolean {
     return false;
   }
 
-  if (parsed.protocol !== 'https:') {
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
     return false;
   }
 
@@ -373,7 +418,18 @@ export default async function WikiArticlePage({params}:Props) {
       { '@type': 'ListItem', position: 2, name: a.title, item: canonical },
     ],
   } ] : null;
-  const paragraphs=(a.body||'').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  const bodyParagraphs=(a.body||'').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  const bankLink = getBankCertificateLink(a.slug, bodyParagraphs, rawSources);
+  const paragraphs = bankLink
+    ? bodyParagraphs.filter((_, index) => index !== bankLink.headingIndex && index !== bankLink.headingIndex + 1)
+    : bodyParagraphs;
+  const tocItems = [
+    { id: 'wiki-supplies', label: supplies.length > 0 ? '준비물' : '' },
+    { id: 'wiki-steps', label: stepsSection ? displayText(stepsSection.tocTitle) : '' },
+    { id: 'wiki-details', label: paragraphs.length > 0 ? '자세한 설명' : '' },
+    { id: 'wiki-caution', label: a.caution ? '주의사항' : '' },
+    { id: 'wiki-faq', label: faqs.length > 0 ? 'FAQ' : '' },
+  ].filter(item => item.label);
   return <><WikiChrome/><main className={styles.page}><article className={showIntro ? `${styles.article} ${styles.revisedArticle}` : styles.article}>
     <nav className={styles.breadcrumb} aria-label="이동 경로"><Link href="/wiki">위키생활사전</Link><span>›</span><span>{a.category||'생활정보'}</span></nav>
     <header className={styles.header}><div className={styles.eyebrow}><span className={styles.category}>{a.category||'생활정보'}</span><span className={styles.eyebrowLine}/><span>일상 문제 해결 가이드</span></div><h1>{a.title}</h1>
@@ -383,7 +439,7 @@ export default async function WikiArticlePage({params}:Props) {
       </div>}
     </header>
     {image&&<figure className={styles.hero}><img src={image} alt={`${a.title} 관련 안내 이미지`} loading="eager"/><figcaption>{isStainless(a)&&image==='/wiki-preview/stainless-residue.webp'?'연마 잔여물이 묻어나는 상황을 재현한 예시 이미지입니다. 실제 성분을 확인한 사진은 아닙니다.':'생활정보 이해를 돕기 위한 대표 이미지'}</figcaption></figure>}
-    {(supplies.length>0||stepsSection||paragraphs.length>0||a.caution||faqs.length>0)&&<nav className={styles.toc} aria-label="이 글의 목차"><strong>이 글에서 확인할 내용</strong><div>{supplies.length>0&&<a href="#wiki-supplies">준비물</a>}{stepsSection&&<a href="#wiki-steps">{displayText(stepsSection.tocTitle)}</a>}{paragraphs.length>0&&<a href="#wiki-details">자세한 설명</a>}{a.caution&&<a href="#wiki-caution">주의사항</a>}{faqs.length>0&&<a href="#wiki-faq">FAQ</a>}</div></nav>}
+    {tocItems.length > 1 && <nav className={styles.toc} aria-label="이 글의 목차"><strong>이 글에서 확인할 내용</strong><div>{tocItems.map(item => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}</div></nav>}
     {supplies.length>0&&<section id="wiki-supplies" className={styles.section}><div className={styles.sectionHeading}><span className={`${styles.sectionIcon} ${styles.iconAmber}`}>◫</span><h2>준비물</h2></div><div className={styles.supplyGrid}>{supplies.map((v,i)=><div className={styles.supplyCard} key={i}><SupplyIllustration name={v}/><strong>{displayText(v)}</strong></div>)}</div></section>}
     {stepsSection && <section id="wiki-steps" className={styles.section}>
       <div className={styles.sectionHeading}>
@@ -404,6 +460,12 @@ export default async function WikiArticlePage({params}:Props) {
     {a.caution&&<aside id="wiki-caution" className={styles.caution}><h2>⚠ 주의할 점</h2><p>{displayText(a.caution)}</p></aside>}
     {faqs.length>0&&<section id="wiki-faq" className={styles.section}><div className={styles.sectionHeading}><span className={`${styles.sectionIcon} ${styles.iconAmber}`}>?</span><h2>자주 묻는 질문</h2></div><div className={styles.faqs}>{faqs.map((v,i)=><details key={i}><summary>{v.q}<span aria-hidden="true">⌄</span></summary><p>{v.answer}</p></details>)}</div></section>}
     {sources.length>0&&<section className={styles.sources}><h2>참고 자료</h2><ul>{sources.map((v,i)=><li key={i}>{isLink(v.url)?<a href={v.url} target="_blank" rel="noopener noreferrer">{v.label||v.url} ↗</a>:v.label||v.url}</li>)}</ul></section>}
+    {bankLink && <div className={`${styles.articleIntro} ${styles.bankLink}`}>
+      <a href={bankLink.href} target="_blank" rel="noopener noreferrer">
+        {bankLink.label} <span aria-hidden="true">↗</span>
+      </a>
+      <span>{bankLink.hostname}</span>
+    </div>}
     <section className={styles.related} aria-labelledby="related-title"><div className={styles.relatedHead}><span>더 알아보기</span><h2 id="related-title">함께 읽으면 좋은 생활정보</h2></div>{related.length>0?<div className={styles.relatedGrid}>{related.map(r=><Link href={`/wiki/${encodeURIComponent(r.slug)}`} key={r.slug} className={styles.relatedCard}><small>{r.category||'생활정보'}</small><strong>{r.title}</strong><span>{r.summary||'생활 속 문제를 해결하는 방법을 확인해 보세요.'}</span><em>글 읽기 →</em></Link>)}</div>:<div className={styles.relatedEmpty}>새로운 생활정보가 준비되고 있습니다. <Link href="/wiki-preview">다른 생활정보 검색하기 →</Link></div>}</section>
     <footer className={styles.footer}><Link href="/wiki-preview">← 생활정보 검색으로 돌아가기</Link></footer>
   </article>{structured && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,'\\u003c')}}/>}</main><WikiFooter/></>;
