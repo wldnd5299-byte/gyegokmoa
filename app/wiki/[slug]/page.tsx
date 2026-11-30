@@ -240,14 +240,13 @@ const ACADEMIC_AND_EXPERT_DOMAINS = [
   'cochranelibrary.com',
   'scholar.google.com',
   'heart.org',
-  'abilitynet.org.uk',
 ];
 
 const OFFICIAL_SERVICE_DOMAINS = [
   'about.fb.com',
   'about.meta.com',
   'about.instagram.com',
-  'apple.com',
+  'support.apple.com',
   'samsung.com',
   'samsungsvc.co.kr',
   'samsungfire.com',
@@ -273,15 +272,16 @@ const OFFICIAL_SERVICE_DOMAINS = [
 
 const BLOCKED_SUBDOMAIN_RE = /^(?:m\.)?(?:blog|cafe|community|forum|forums|discussions|board|kin)\./;
 const BLOCKED_PATH_RE = /\/(?:community|forums?|cafe|blog|questions)\//i;
-const OFFICIAL_TLD_RE = /\.(?:go\.kr|gov|gov\.[a-z]{2}|go\.jp|mil|or\.kr|re\.kr|edu|edu\.[a-z]{2}|ac\.[a-z]{2})$/;
-const OFFICIAL_HELP_SUBDOMAIN_RE = /^(?:support|help|docs|ownersmanual|manuals?|cs|customer|service)\./;
+const OFFICIAL_TLD_RE = /\.(?:go\.kr|gov|gov\.[a-z]{2}|go\.jp|mil|re\.kr|edu|edu\.[a-z]{2}|ac\.[a-z]{2})$/;
 
 function hostMatches(host: string, domain: string): boolean {
   return host === domain || host.endsWith(`.${domain}`);
 }
 
-function isPublicSource(source: Pick<WikiSource, 'url'>): boolean {
-  if (!source.url) {
+const EXCLUDED_REFERENCE_LABEL_RE = /^\s*(?:가전주부|디에디트|에이트\s*ATE|AbilityNet)(?=\s|[·:：|–—-]|$)/i;
+
+function isPublicSource(source: Pick<WikiSource, 'url' | 'label'>): boolean {
+  if (!source.url || EXCLUDED_REFERENCE_LABEL_RE.test(source.label)) {
     return false;
   }
 
@@ -301,6 +301,7 @@ function isPublicSource(source: Pick<WikiSource, 'url'>): boolean {
 
   if (
     BLOCKED_SUBDOMAIN_RE.test(host) ||
+    BLOCKED_PATH_RE.test(pathname) ||
     BLOCKED_SOURCE_DOMAINS.some(domain => hostMatches(host, domain))
   ) {
     return false;
@@ -322,14 +323,7 @@ function isPublicSource(source: Pick<WikiSource, 'url'>): boolean {
     return true;
   }
 
-  if (BLOCKED_PATH_RE.test(pathname)) {
-    return false;
-  }
-
-  return (
-    OFFICIAL_HELP_SUBDOMAIN_RE.test(host) ||
-    OFFICIAL_SERVICE_DOMAINS.some(domain => hostMatches(host, domain))
-  );
+  return OFFICIAL_SERVICE_DOMAINS.some(domain => hostMatches(host, domain));
 }
 
 export default async function WikiArticlePage({params}:Props) {
