@@ -9,8 +9,9 @@ const desktopWidth = 680;
 const mobileWidth = 300;
 const regularHeight = 140;
 const compactMobileHeight = 100;
+const homeTopScale = 0.8;
 
-function DynamicFrame({ compact, wide }: { compact: boolean; wide: boolean }) {
+function DynamicFrame({ compact, homeTop, wide }: { compact: boolean; homeTop: boolean; wide: boolean }) {
   const region = useRef<HTMLDivElement>(null);
   const [availableWidth, setAvailableWidth] = useState(0);
 
@@ -30,7 +31,8 @@ function DynamicFrame({ compact, wide }: { compact: boolean; wide: boolean }) {
     ? wideDesktopWidth
     : desktop ? desktopWidth : mobileWidth;
   const height = compact && !desktop ? compactMobileHeight : regularHeight;
-  const scale = availableWidth > 0 ? Math.min(1, availableWidth / width) : 1;
+  const maxScale = homeTop ? homeTopScale : 1;
+  const scale = availableWidth > 0 ? Math.min(maxScale, availableWidth / width) : maxScale;
   const src = `https://ads-partners.coupang.com/widgets.html?id=1061326&template=carousel&trackingCode=AF7809458&subId=&width=${width}&height=${height}&tsource=`;
 
   return (
@@ -58,13 +60,14 @@ type Props = {
 };
 
 export default function CoupangBanner({ placement, product }: Props) {
-  const compact = placement === "home-top" || placement === "article-top";
+  const homeTop = placement === "home-top";
+  const compact = homeTop || placement === "article-top";
 
   const wide = placement === "home-bottom";
 
   return (
     <aside
-      className={`${styles.banner} ${placement === "home-top" ? styles.mobileOnly : ""} ${compact ? styles.compact : ""} ${wide ? styles.wide : ""}`}
+      className={`${styles.banner} ${homeTop ? styles.mobileOnly : ""} ${compact ? styles.compact : ""} ${wide ? styles.wide : ""}`}
       aria-label="쿠팡 파트너스 광고"
     >
       <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
@@ -73,7 +76,7 @@ export default function CoupangBanner({ placement, product }: Props) {
           <strong>{product.name}</strong>
           <span>쿠팡에서 보기 <span aria-hidden="true">↗</span></span>
         </a>
-      ) : <DynamicFrame compact={compact} wide={wide} />}
+      ) : <DynamicFrame compact={compact} homeTop={homeTop} wide={wide} />}
     </aside>
   );
 }
