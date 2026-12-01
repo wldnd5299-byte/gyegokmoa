@@ -6,6 +6,8 @@ import styles from './page.module.css';
 import WikiChrome, {WikiFooter} from './WikiChrome';
 import sectionStyles from './article-steps.module.css';
 import { wikiSiteUrl } from '../site-url';
+import { getArticleProduct } from '../product-ads';
+import CoupangBanner from '../../wiki-preview/CoupangBanner';
 import { relatedArticleSlugs } from '../related-articles';
 
 type Article = {
@@ -418,6 +420,7 @@ export default async function WikiArticlePage({params}:Props) {
       { '@type': 'ListItem', position: 2, name: a.title, item: canonical },
     ],
   } ] : null;
+  const product = getArticleProduct(a.slug);
   const bodyParagraphs=(a.body||'').split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
   const bankLink = getBankCertificateLink(a.slug, bodyParagraphs, rawSources);
   const paragraphs = bankLink
@@ -438,6 +441,7 @@ export default async function WikiArticlePage({params}:Props) {
         {primarySource && <a href={primarySource.url} target="_blank" rel="noopener noreferrer">{primarySource.label} ↗</a>}
       </div>}
     </header>
+    <CoupangBanner placement="article-top" product={product} />
     {image&&<figure className={styles.hero}><img src={image} alt={`${a.title} 관련 안내 이미지`} loading="eager"/><figcaption>{isStainless(a)&&image==='/wiki-preview/stainless-residue.webp'?'연마 잔여물이 묻어나는 상황을 재현한 예시 이미지입니다. 실제 성분을 확인한 사진은 아닙니다.':'생활정보 이해를 돕기 위한 대표 이미지'}</figcaption></figure>}
     {tocItems.length > 1 && <nav className={styles.toc} aria-label="이 글의 목차"><strong>이 글에서 확인할 내용</strong><div>{tocItems.map(item => <a key={item.id} href={`#${item.id}`}>{item.label}</a>)}</div></nav>}
     {supplies.length>0&&<section id="wiki-supplies" className={styles.section}><div className={styles.sectionHeading}><span className={`${styles.sectionIcon} ${styles.iconAmber}`}>◫</span><h2>준비물</h2></div><div className={styles.supplyGrid}>{supplies.map((v,i)=><div className={styles.supplyCard} key={i}><SupplyIllustration name={v}/><strong>{displayText(v)}</strong></div>)}</div></section>}
@@ -466,6 +470,7 @@ export default async function WikiArticlePage({params}:Props) {
       </a>
       <span>{bankLink.hostname}</span>
     </div>}
+    <CoupangBanner placement="article-bottom" product={product} />
     <section className={styles.related} aria-labelledby="related-title"><div className={styles.relatedHead}><span>더 알아보기</span><h2 id="related-title">함께 읽으면 좋은 생활정보</h2></div>{related.length>0?<div className={styles.relatedGrid}>{related.map(r=><Link href={`/wiki/${encodeURIComponent(r.slug)}`} key={r.slug} className={styles.relatedCard}><small>{r.category||'생활정보'}</small><strong>{r.title}</strong><span>{r.summary||'생활 속 문제를 해결하는 방법을 확인해 보세요.'}</span><em>글 읽기 →</em></Link>)}</div>:<div className={styles.relatedEmpty}>새로운 생활정보가 준비되고 있습니다. <Link href="/wiki-preview">다른 생활정보 검색하기 →</Link></div>}</section>
     <footer className={styles.footer}><Link href="/wiki-preview">← 생활정보 검색으로 돌아가기</Link></footer>
   </article>{structured && <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structured).replace(/</g,'\\u003c')}}/>}</main><WikiFooter/></>;

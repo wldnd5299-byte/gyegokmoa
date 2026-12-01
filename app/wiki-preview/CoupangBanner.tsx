@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { CoupangProduct } from "../wiki/product-ads";
 import styles from "./CoupangBanner.module.css";
 
+const wideDesktopWidth = 900;
 const desktopWidth = 680;
 const mobileWidth = 300;
-const bannerHeight = 140;
+const regularHeight = 140;
+const compactMobileHeight = 100;
 
-export default function CoupangBanner() {
-  const region = useRef<HTMLElement>(null);
+function DynamicFrame({ compact, wide }: { compact: boolean; wide: boolean }) {
+  const region = useRef<HTMLDivElement>(null);
   const [availableWidth, setAvailableWidth] = useState(0);
 
   useEffect(() => {
@@ -22,26 +25,55 @@ export default function CoupangBanner() {
     return () => observer.disconnect();
   }, []);
 
-  const width = availableWidth >= desktopWidth ? desktopWidth : mobileWidth;
+  const desktop = availableWidth >= desktopWidth;
+  const width = wide && availableWidth >= wideDesktopWidth
+    ? wideDesktopWidth
+    : desktop ? desktopWidth : mobileWidth;
+  const height = compact && !desktop ? compactMobileHeight : regularHeight;
   const scale = availableWidth > 0 ? Math.min(1, availableWidth / width) : 1;
-  const src = `https://ads-partners.coupang.com/widgets.html?id=1061326&template=carousel&trackingCode=AF7809458&subId=&width=${width}&height=${bannerHeight}&tsource=`;
+  const src = `https://ads-partners.coupang.com/widgets.html?id=1061326&template=carousel&trackingCode=AF7809458&subId=&width=${width}&height=${height}&tsource=`;
 
   return (
-    <aside className={styles.banner} aria-label="쿠팡 파트너스 광고" ref={region}>
-      <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-      <div className={styles.frame} style={{ width: width * scale, height: bannerHeight * scale }}>
+    <div ref={region}>
+      <div className={styles.frame} style={{ width: width * scale, height: height * scale }}>
         {availableWidth > 0 && (
           <iframe
             title="쿠팡 생활용품 추천"
             src={src}
             width={width}
-            height={bannerHeight}
+            height={height}
             style={scale < 1 ? { transform: `scale(${scale})` } : undefined}
             referrerPolicy="strict-origin-when-cross-origin"
             loading="lazy"
           />
         )}
       </div>
+    </div>
+  );
+}
+
+type Props = {
+  placement: "home-top" | "home-bottom" | "article-top" | "article-bottom";
+  product?: CoupangProduct;
+};
+
+export default function CoupangBanner({ placement, product }: Props) {
+  const compact = placement === "home-top" || placement === "article-top";
+
+  const wide = placement === "home-bottom";
+
+  return (
+    <aside
+      className={`${styles.banner} ${placement === "home-top" ? styles.mobileOnly : ""} ${compact ? styles.compact : ""} ${wide ? styles.wide : ""}`}
+      aria-label="쿠팡 파트너스 광고"
+    >
+      <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      {product ? (
+        <a className={styles.product} href={product.url} target="_blank" rel="sponsored noopener noreferrer">
+          <strong>{product.name}</strong>
+          <span>쿠팡에서 보기 <span aria-hidden="true">↗</span></span>
+        </a>
+      ) : <DynamicFrame compact={compact} wide={wide} />}
     </aside>
   );
 }

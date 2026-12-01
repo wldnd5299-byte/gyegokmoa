@@ -7,6 +7,7 @@ export async function GET() {
     .from('wiki_articles')
     .select('id,slug,title,category,summary,keywords,lead,supplies,steps,caution,body,faqs,related,image_url,is_published')
     .eq('is_published', true)
+    .is('deleted_at', null)
     .order('updated_at', { ascending: false })
     .limit(500);
 

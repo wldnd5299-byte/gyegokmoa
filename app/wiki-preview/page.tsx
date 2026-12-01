@@ -7,6 +7,14 @@ import CoupangBanner from "./CoupangBanner";
 import type {WikiArticle} from "@/lib/wiki-articles";
 import {wikiMatches} from "@/lib/wiki-articles";
 
+const suggestedArticles = [
+  { slug: "best-cooking-oil-for-frying", label: "튀김용 식용유" },
+  { slug: "iphone-settings-practical-tips", label: "아이폰 설정 꿀팁" },
+  { slug: "onion-storage", label: "양파 보관법" },
+  { slug: "winter-tire-pressure", label: "겨울철 타이어 공기압" },
+  { slug: "bathroom-mold-removal", label: "화장실 곰팡이 제거" },
+];
+
 export default function WikiPreview() {
   const [published, setPublished] = useState<WikiArticle[]>([]);
   const [loadError, setLoadError] = useState("");
@@ -40,6 +48,18 @@ export default function WikiPreview() {
   // The CMS is the single source of truth. No embedded sample guides are searchable.
   const allGuides = published;
   const matches = useMemo(() => allGuides.filter((g) => wikiMatches(g, query)), [allGuides, query]);
+  const recommendations = useMemo(() => {
+    const visible = new Map(allGuides.map(article => [article.slug, article.title]));
+    const available = new Map<string, string>();
+    for (const item of suggestedArticles) {
+      if (visible.has(item.slug)) available.set(item.slug, item.label);
+    }
+    for (const [slug, title] of visible) {
+      if (available.size >= 5) break;
+      if (!available.has(slug)) available.set(slug, title);
+    }
+    return Array.from(available);
+  }, [allGuides]);
   const search = (value = input) => {
     const term = value.trim();
     setInput(value);
@@ -76,6 +96,7 @@ export default function WikiPreview() {
       <section className={styles.hero}>
         <div className={styles.heroVisual} aria-hidden="true" />
         <div className={styles.heroInner}>
+          {!query && <CoupangBanner placement="home-top" />}
           <div className={styles.eyebrow}><span/> WIKI LIFE <span/></div>
           <h1>궁금한 생활 정보,<br/>지금 바로 <em>검색</em>해보세요.</h1>
           <form className={styles.searchBox} onSubmit={(e)=>{e.preventDefault();search();}} role="search">
@@ -84,10 +105,17 @@ export default function WikiPreview() {
             {input && <button type="button" className={styles.clearButton} onClick={()=>{setInput("");setQuery("");}} aria-label="검색어 지우기"><X size={17}/></button>}
             <button className={styles.searchButton} type="submit"><Search size={23}/><span>검색</span></button>
           </form>
-          <div className={styles.trending}><span className={styles.trendingLabel}><Flame size={18} fill="#D66A2B" color="#D66A2B"/> 지금 많이 찾는</span>{["스테인리스 연마제", "텀블러 냄새", "세탁기 청소", "와이파이 오류", "에어컨 냄새"].map(s=><button key={s} onClick={()=>search(s)}>{s}</button>)}</div>
-          {!query && <CoupangBanner />}
+          {recommendations.length > 0 && (
+            <nav className={styles.trending} aria-label="추천 생활정보">
+              <span className={styles.trendingLabel}><Flame size={18} fill="#D66A2B" color="#D66A2B" aria-hidden="true" /> 추천 생활정보</span>
+              {recommendations.map(([slug, label]) => (
+                <a key={slug} href={`/wiki/${encodeURIComponent(slug)}`}>{label}</a>
+              ))}
+            </nav>
+          )}
         </div>
       </section>
+      {!query && <div className={styles.homeAd}><CoupangBanner placement="home-bottom" /></div>}
       {query && <section className={styles.results} id="wiki-results"><div className={styles.resultsInner}>{loadError && <p role="alert" style={{color:"#a32929",padding:"12px 0"}}>{loadError}</p>}
         <div className={styles.sectionTitle}><div><span className={styles.sectionLine}/><h2>{query?`‘${query}’ 검색 결과`:"생활 속 자주 찾는 해결 가이드"}</h2></div><span className={styles.sectionCount}>{matches.length}개 가이드</span></div><div className={styles.guideList}>{matches.length?matches.map((g,i)=><a className={styles.guideItem} key={g.slug} href={`/wiki/${encodeURIComponent(g.slug)}`}><span className={styles.guideNumber}>{String(i+1).padStart(2,"0")}</span><div><span className={styles.guideCategory}>{g.category}</span><h3>{g.title}</h3><p>{g.summary}</p></div><ArrowRight size={20}/></a>):<div className={styles.empty}><Search size={27}/><h3>일치하는 가이드를 찾지 못했어요.</h3><p>발행된 글 중 일치하는 결과가 없습니다. 다른 검색어를 입력해 보세요.</p><button onClick={reset}>처음으로 돌아가기</button></div>}</div>
       </div></section>}
