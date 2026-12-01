@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search, BookOpen, ArrowRight, X, Menu, Flame } from "lucide-react";
 import styles from "./page.module.css";
+import CoupangBanner from "./CoupangBanner";
 import type {WikiArticle} from "@/lib/wiki-articles";
 import {wikiMatches} from "@/lib/wiki-articles";
 
@@ -84,6 +85,7 @@ export default function WikiPreview() {
             <button className={styles.searchButton} type="submit"><Search size={23}/><span>검색</span></button>
           </form>
           <div className={styles.trending}><span className={styles.trendingLabel}><Flame size={18} fill="#D66A2B" color="#D66A2B"/> 지금 많이 찾는</span>{["스테인리스 연마제", "텀블러 냄새", "세탁기 청소", "와이파이 오류", "에어컨 냄새"].map(s=><button key={s} onClick={()=>search(s)}>{s}</button>)}</div>
+          {!query && <CoupangBanner />}
         </div>
       </section>
       {query && <section className={styles.results} id="wiki-results"><div className={styles.resultsInner}>{loadError && <p role="alert" style={{color:"#a32929",padding:"12px 0"}}>{loadError}</p>}

@@ -1,0 +1,36 @@
+.banner {
+  width: 100%;
+  max-width: 680px;
+  margin: 28px auto 0;
+}
+
+.banner p {
+  margin: 0 0 8px;
+  color: #5e5147;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.frame {
+  margin-inline: auto;
+  max-width: 100%;
+  overflow: hidden;
+  background: #fff;
+}
+
+.frame iframe {
+  display: block;
+  max-width: none;
+  border: 0;
+  transform-origin: top left;
+}
+
+@media (max-width: 650px) {
+  .banner {
+    width: calc(100% + 14px);
+    margin-inline: -7px;
+    margin-top: 22px;
+  }
+}
